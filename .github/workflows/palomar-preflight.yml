@@ -1,0 +1,22 @@
+name: Palomar preflight
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/palomar-preflight.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: y9zmdwb5yz-glitch/supersolutions
+      commit: b9c27a5a796959645d4ad1fab1b3888648358bea
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
