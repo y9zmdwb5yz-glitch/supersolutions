@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GomesPimentel.theorem_1_flipping",
+    "GomesPimentel.proposition_2_maximum_principle",
+    "GomesPimentel.theorem_2_gradient_holder",
+    "GomesPimentel.theorem_3_gradient_holder",
+    "GomesPimentel.theorem_4_solution_class"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

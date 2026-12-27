@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Super-solutions to fully nonlinear elliptic equations with measurable ingredients"
+  description: >-
+    A Lean 4 formalization of the results of F. Gomes and E. A. Pimentel on super-solutions to fully
+    nonlinear uniformly elliptic equations with a Pucci operator and an unbounded gradient
+    coefficient. Three results are proved without unproved inputs: a weak Harnack inequality together
+    with a generalised maximum principle turns one-sided geometric control into two-sided control;
+    functions with a one-sided modulus of continuity satisfy a maximum principle; and functions
+    satisfying both abstract assumptions belong to a class of viscosity super-solutions defined
+    through touching paraboloids. Two further results give local Hölder regularity of the gradient
+    of semi-convex L^p-viscosity super-solutions. These two are conditional on the weak Harnack
+    inequality of Koike and Święch (2009), which is not proved here and appears as an explicit
+    hypothesis in their statements.
+  authors:
+    - "Edgard A. Pimentel"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Edgard A. Pimentel"
+
+classification:
+  arxiv: [math.AP]
+  msc2020: [35B65, 35B50, 35D40, 35J60]
+
+sources:
+  - title: "On super-solutions to fully nonlinear equations with measurable ingredients"
+    authors:
+      - "Filipe Gomes"
+      - "Edgard A. Pimentel"
+    type: paper
+    relationship: formalizes
+    note: >-
+      Manuscript, version of September 2026. All five compared statements come from it.
+    author_endorsement: participated
+  - title: "Weak Harnack inequality for fully nonlinear uniformly elliptic PDE with unbounded ingredients"
+    authors:
+      - "Shigeaki Koike"
+      - "Andrzej Święch"
+    type: paper
+    location: "Journal of the Mathematical Society of Japan 61 (2009), no. 3"
+    id: "https://doi.org/10.2969/jmsj/06130723"
+    relationship: background
+    note: >-
+      Source of the weak Harnack inequality (Proposition 1 of the formalized paper, cited there as
+      Corollary 4.8). It is assumed, as the hypotheses WeakHarnackLp and WeakHarnackLd, in the
+      statements of Theorems 2 and 3. It is not proved in this repository.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://arxiv.org/abs/2604.05984"
+    relationship: independent
+    note: >-
+      S. Armstrong and J. Kempe, "Formalization of De Giorgi-Nash-Moser Theory in Lean" (package scottnarmstrong/DeGiorgi). It
+      treats linear equations in divergence form. No code is shared, and it does not supply the weak
+      Harnack inequality assumed here, which concerns equations in non-divergence form.
+
+status:
+  scope: >-
+    Theorem 1, Proposition 2, Theorem 2, the unlabelled Theorem 3 and Theorem 4 of the paper.
+    Theorems 2 and 3 are conditional on the weak Harnack inequality of Koike and Święch, stated as
+    an explicit hypothesis. Not formalized: that weak Harnack inequality; the remarks of the paper,
+    including the flipping of control from above and the inclusion in the class of sub-solutions; and
+    the motivating computation for C-viscosity solutions that precedes the definition of the
+    solution classes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The agent read the LaTeX source of the paper, wrote the definitions, statements and proofs,
+        and checked them with Lean 4.37.1, Mathlib v4.37.1 and lake comparator.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container, 4 CPU cores"
+  notes: >-
+    The Lean code, the documentation and this metadata were written by the AI agent at the request of
+    E. A. Pimentel, who is an author of the formalized paper.
+
+fidelity:
+  divergences: >-
+    (1) Theorems 2 and 3 take the cited weak Harnack inequality as a hypothesis on (d, λ, Λ, p, q). In
+    Theorem 2 this replaces the requirement that p exceed the Escauriaza exponent. The exponent ε in
+    the hypothesis may depend on p, q and the bound on γ, which is weaker than in the paper.
+    (2) The doubling property of σ is dropped in Theorem 1 and Proposition 2, because the proofs do
+    not need it.
+    (3) The dependence of every constant is explicit. In Theorem 3 the constant depends on an upper
+    bound for the L^p norm of f, a dependence that the paper does not state.
+    (4) Theorem 3 has the L^∞ norm of u on B_{3/4} instead of B_1, which gives a stronger estimate.
+    (5) Suprema and infima over balls are expressed by quantifying over points. In Assumption 2 the
+    estimate is required only when |u|^p is integrable, since otherwise its right-hand side is
+    infinite.
+    (6) Conventions left implicit in the paper, confirmed by one of its authors: touching from below
+    means equality at the point and P ≤ u in a neighbourhood of it; matrix norms are operator norms; a
+    paraboloid is any quadratic polynomial.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    Checked by Lean and lake comparator. No person has yet reviewed the statements against the paper.
+
+alignment:
+  namespace: "GomesPimentel"
+  statements:
+    - source: "Theorem 1 (label fgt)"
+      lean: "GomesPimentel.theorem_1_flipping"
+      module: "Solution"
+      status: "proved"
+      note: "The doubling property of σ is not required. C depends only on C₁, ε and C₂."
+    - source: "Proposition 2 (label prop_lamy)"
+      lean: "GomesPimentel.proposition_2_maximum_principle"
+      module: "Solution"
+      status: "proved"
+      note: "The doubling property of σ is not required. C depends only on d and p."
+    - source: "Theorem 2 (label thm_c1a)"
+      lean: "GomesPimentel.theorem_2_gradient_holder"
+      module: "Solution"
+      status: "proved, conditional on the weak Harnack inequality WeakHarnackLp"
+      note: "WeakHarnackLp is Proposition 1, item 2, of the paper."
+    - source: "Theorem 3 (unlabelled, end of the section on Hölder continuity)"
+      lean: "GomesPimentel.theorem_3_gradient_holder"
+      module: "Solution"
+      status: "proved, conditional on the weak Harnack inequality WeakHarnackLd"
+      note: "WeakHarnackLd is Proposition 1, item 1, of the paper."
+    - source: "Theorem 4 (label thm_paodelo)"
+      lean: "GomesPimentel.theorem_4_solution_class"
+      module: "Solution"
+      status: "proved"
+      note: "C depends only on C₁, ε and C₂."
+
+acknowledgements: "Built on Mathlib. The scripts directory comes from PalomarRegistry/PalomarTemplate (Apache-2.0)."
