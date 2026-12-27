@@ -15,6 +15,7 @@ project:
     inequality of Koike and Święch (2009), which is not proved here and appears as an explicit
     hypothesis in their statements.
   authors:
+    - "Filipe Gomes"
     - "Edgard A. Pimentel"
   license: "Apache-2.0"
   responsible_maintainers:
